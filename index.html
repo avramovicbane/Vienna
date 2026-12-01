@@ -20,7 +20,7 @@ h2{font-size:20px;margin:14px 0 2px}
 #music .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:#666}
 #music .row a{color:#8a1c2b;cursor:pointer;text-decoration:underline}
 #music .vid{width:220px;height:124px;margin-top:6px}
-#music.min .vid{position:absolute;left:-9999px;top:0}
+#music.min .vid{width:2px;height:2px;overflow:hidden;margin:0}
 body{padding-bottom:90px}
 </style></head><body><div class="wrap">
 <h1>Vienna, 12–14 December</h1>
@@ -31,35 +31,45 @@ body{padding-bottom:90px}
 </div>
 <div id="music" class="min"><button id="mbtn" type="button" aria-pressed="false">Play music</button>
 <div class="vid"><div id="ytp"></div></div>
-<div class="row"><span id="mnote">Starts on its own. If it is silent, tap anywhere.</span><a id="mtog" role="button" tabindex="0">Show video</a></div></div>
+<div class="row"><span id="mnote">Starts on its own, muted. Tap anywhere for sound.</span><a id="mtog" role="button" tabindex="0">Show video</a></div></div>
 <script>
 var tabs=document.querySelectorAll('.tab'),days=document.querySelectorAll('.day');
 function show(i){tabs.forEach(function(t,k){t.classList.toggle('on',k===i)});days.forEach(function(d,k){d.classList.toggle('on',k===i)});try{history.replaceState(null,'','#day'+i)}catch(e){}window.scrollTo(0,0)}
 tabs.forEach(function(t){t.addEventListener('click',function(){show(parseInt(t.dataset.i,10))})});
 var m=location.hash.match(/day(\d)/);if(m&&days[+m[1]])show(+m[1]);
 
-var IDS=['wccRif2DaGs','3jL4S4X97sQ','irl89Gmcv8c'],idx=0,yt=null,want=true,ready=false;
+
+var IDS=['wccRif2DaGs','3jL4S4X97sQ','irl89Gmcv8c'],idx=0,yt=null,ready=false,unlocked=false,gestured=false,userPaused=false,VOL=15;
 var box=document.getElementById('music'),btn=document.getElementById('mbtn'),note=document.getElementById('mnote'),tog=document.getElementById('mtog');
-function label(on){var muted=yt&&yt.isMuted&&yt.isMuted();btn.textContent=on?(muted?'\u266A Tap for sound':'\u266A Music on (tap to pause)'):'\u266A Play Billy Joel - Vienna'}
+function playing(){return !!(yt&&yt.getPlayerState&&yt.getPlayerState()===1)}
+function label(){
+  var on=playing(),muted=!!(yt&&yt.isMuted&&yt.isMuted());
+  btn.textContent=on?(muted?'♪ Tap for sound':'♪ Music on (tap to pause)'):'♪ Play Billy Joel - Vienna';
+}
+function sound(){unlocked=true;userPaused=false;yt.unMute();yt.setVolume(VOL);yt.playVideo();setTimeout(label,300)}
 window.onYouTubeIframeAPIReady=function(){
-  yt=new YT.Player('ytp',{width:'220',height:'124',videoId:IDS[0],playerVars:{playsinline:1,rel:0,loop:1,playlist:IDS[0]},events:{
-    onReady:function(){ready=true;yt.setVolume(25);yt.playVideo();setTimeout(function(){if(yt.getPlayerState()!==1){yt.mute();yt.playVideo()}},1500)},
-    onStateChange:function(e){label(e.data===1)},
-    onError:function(){idx++;if(idx<IDS.length){yt.loadVideoById(IDS[idx]);yt.setVolume(25);if(!want)yt.pauseVideo()}else{note.innerHTML='Music could not load here. <a href="https://www.youtube.com/watch?v=wccRif2DaGs">Open on YouTube</a>'}}
+  yt=new YT.Player('ytp',{width:'220',height:'124',videoId:IDS[0],playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,loop:1,playlist:IDS[0]},events:{
+    onReady:function(){ready=true;yt.mute();yt.setVolume(VOL);yt.playVideo();if(gestured)sound()},
+    onStateChange:function(){label()},
+    onError:function(){
+      idx++;
+      if(idx<IDS.length){yt.loadVideoById(IDS[idx]);if(unlocked){yt.unMute()}else{yt.mute()}yt.setVolume(VOL)}
+      else{note.innerHTML='Music could not load here. <a href="https://www.youtube.com/watch?v=wccRif2DaGs">Open on YouTube</a>'}
+    }
   }});
 };
 btn.addEventListener('click',function(){
-  if(!ready){want=true;return}
-  if(yt.getPlayerState()===1){
-    if(yt.isMuted()){yt.unMute();yt.setVolume(25);label(true)}else{want=false;yt.pauseVideo()}
-  }else{want=true;yt.unMute();yt.setVolume(25);yt.playVideo()}
+  if(!ready)return;
+  if(playing()&&!yt.isMuted()){userPaused=true;yt.pauseVideo();setTimeout(label,300)}else{sound()}
 });
 tog.addEventListener('click',function(){var m=box.classList.toggle('min');tog.textContent=m?'Show video':'Hide video'});
-document.addEventListener('click',function first(e){
-  document.removeEventListener('click',first,true);
+function onFirst(e){
   if(box.contains(e.target))return;
-  want=true;if(ready){yt.unMute();yt.setVolume(25);yt.playVideo();label(true)}
-},true);
-label(false);
+  gestured=true;
+  ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.removeEventListener(ev,onFirst,true)});
+  if(ready&&!userPaused)sound();
+}
+['pointerdown','touchend','keydown','click'].forEach(function(ev){document.addEventListener(ev,onFirst,true)});
+label();
 var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
 </script></body></html>
