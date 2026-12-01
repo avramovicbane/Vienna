@@ -20,6 +20,7 @@ h2{font-size:20px;margin:14px 0 2px}
 #music .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:#666}
 #music .row a{color:#8a1c2b;cursor:pointer;text-decoration:underline}
 #music .vid{width:128px;height:72px;margin:0;overflow:hidden;border-radius:6px;grid-column:1;grid-row:1 / span 2}
+#music .vid iframe{width:200px;height:113px;transform:scale(.64);transform-origin:0 0;border:0}
 #music button{grid-column:2;grid-row:1}#music .row{grid-column:2;grid-row:2;margin:0}
 #cover{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;background:#f6f3ee;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
 #cover .card{max-width:340px;width:100%}#cover h2{font-size:30px;margin:0 0 4px}#cover p{color:#666;margin:0 0 22px}
@@ -58,7 +59,7 @@ function label(){
 function sound(){userPaused=false;yt.unMute();yt.setVolume(VOL);yt.playVideo();setTimeout(label,300)}
 function openBtn(txt){cbtn.disabled=false;cbtn.textContent=txt}
 window.onYouTubeIframeAPIReady=function(){
-  yt=new YT.Player('ytp',{width:'128',height:'72',videoId:IDS[0],playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,loop:1,playlist:IDS[0]},events:{
+  yt=new YT.Player('ytp',{width:'200',height:'113',videoId:IDS[0],playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,loop:1,playlist:IDS[0]},events:{
     onReady:function(){ready=true;yt.mute();yt.setVolume(VOL);yt.playVideo();openBtn('Tap to open ♪')},
     onStateChange:function(){label()},
     onError:function(){
