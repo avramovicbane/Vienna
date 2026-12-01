@@ -31,32 +31,34 @@ body{padding-bottom:90px}
 </div>
 <div id="music" class="min"><button id="mbtn" type="button" aria-pressed="false">Play music</button>
 <div class="vid"><div id="ytp"></div></div>
-<div class="row"><span id="mnote">Plays quietly after your first tap.</span><a id="mtog" role="button" tabindex="0">Show video</a></div></div>
+<div class="row"><span id="mnote">Starts on its own. If it is silent, tap anywhere.</span><a id="mtog" role="button" tabindex="0">Show video</a></div></div>
 <script>
 var tabs=document.querySelectorAll('.tab'),days=document.querySelectorAll('.day');
 function show(i){tabs.forEach(function(t,k){t.classList.toggle('on',k===i)});days.forEach(function(d,k){d.classList.toggle('on',k===i)});try{history.replaceState(null,'','#day'+i)}catch(e){}window.scrollTo(0,0)}
 tabs.forEach(function(t){t.addEventListener('click',function(){show(parseInt(t.dataset.i,10))})});
 var m=location.hash.match(/day(\d)/);if(m&&days[+m[1]])show(+m[1]);
 
-var IDS=['wccRif2DaGs','3jL4S4X97sQ','irl89Gmcv8c'],idx=0,yt=null,want=false,ready=false;
+var IDS=['wccRif2DaGs','3jL4S4X97sQ','irl89Gmcv8c'],idx=0,yt=null,want=true,ready=false;
 var box=document.getElementById('music'),btn=document.getElementById('mbtn'),note=document.getElementById('mnote'),tog=document.getElementById('mtog');
-function label(on){btn.textContent=on?'\u266A Music on (tap to pause)':'\u266A Play Billy Joel - Vienna'}
+function label(on){var muted=yt&&yt.isMuted&&yt.isMuted();btn.textContent=on?(muted?'\u266A Tap for sound':'\u266A Music on (tap to pause)'):'\u266A Play Billy Joel - Vienna'}
 window.onYouTubeIframeAPIReady=function(){
   yt=new YT.Player('ytp',{width:'220',height:'124',videoId:IDS[0],playerVars:{playsinline:1,rel:0,loop:1,playlist:IDS[0]},events:{
-    onReady:function(){ready=true;yt.setVolume(25);if(want)yt.playVideo()},
+    onReady:function(){ready=true;yt.setVolume(25);yt.playVideo();setTimeout(function(){if(yt.getPlayerState()!==1){yt.mute();yt.playVideo()}},1500)},
     onStateChange:function(e){label(e.data===1)},
     onError:function(){idx++;if(idx<IDS.length){yt.loadVideoById(IDS[idx]);yt.setVolume(25);if(!want)yt.pauseVideo()}else{note.innerHTML='Music could not load here. <a href="https://www.youtube.com/watch?v=wccRif2DaGs">Open on YouTube</a>'}}
   }});
 };
 btn.addEventListener('click',function(){
   if(!ready){want=true;return}
-  if(yt.getPlayerState()===1){want=false;yt.pauseVideo()}else{want=true;yt.setVolume(25);yt.playVideo()}
+  if(yt.getPlayerState()===1){
+    if(yt.isMuted()){yt.unMute();yt.setVolume(25);label(true)}else{want=false;yt.pauseVideo()}
+  }else{want=true;yt.unMute();yt.setVolume(25);yt.playVideo()}
 });
 tog.addEventListener('click',function(){var m=box.classList.toggle('min');tog.textContent=m?'Show video':'Hide video'});
 document.addEventListener('click',function first(e){
   document.removeEventListener('click',first,true);
   if(box.contains(e.target))return;
-  want=true;if(ready){yt.setVolume(25);yt.playVideo()}
+  want=true;if(ready){yt.unMute();yt.setVolume(25);yt.playVideo();label(true)}
 },true);
 label(false);
 var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
