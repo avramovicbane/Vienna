@@ -15,12 +15,16 @@ h2{font-size:20px;margin:14px 0 2px}
 .stop{display:flex;gap:14px;background:#fff;border-radius:12px;padding:14px;margin:10px 0;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .time{font-weight:700;color:#8a1c2b;min-width:52px}.name{font-weight:600}.note{color:#555;font-size:15px;margin:2px 0 6px}
 .stop a{font-size:14px;color:#8a1c2b}.foot{color:#777;font-size:13px;margin-top:24px}
-#music{position:fixed;right:10px;bottom:10px;z-index:9;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px;width:236px;font-size:14px}
+#music{position:fixed;right:10px;bottom:10px;z-index:9;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.25);padding:8px;width:176px;font-size:14px}
 #music button{width:100%;border:1px solid #8a1c2b;background:#8a1c2b;color:#fff;border-radius:8px;padding:8px;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer}
 #music .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:#666}
 #music .row a{color:#8a1c2b;cursor:pointer;text-decoration:underline}
-#music .vid{width:220px;height:124px;margin-top:6px}
-#music.min .vid{width:2px;height:2px;overflow:hidden;margin:0}
+#music .vid{width:160px;height:90px;margin-top:6px;overflow:hidden;border-radius:6px}
+#cover{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;background:#f6f3ee;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#cover .card{max-width:340px;width:100%}#cover h2{font-size:30px;margin:0 0 4px}#cover p{color:#666;margin:0 0 22px}
+#cover button{width:100%;border:0;background:#8a1c2b;color:#fff;border-radius:12px;padding:16px;font:600 17px/1.2 inherit;font-family:inherit;cursor:pointer}
+#cover button:disabled{opacity:.6;cursor:default}
+#cover a{display:inline-block;margin-top:16px;color:#8a1c2b;font-size:14px;text-decoration:underline;cursor:pointer}
 body{padding-bottom:90px}
 </style></head><body><div class="wrap">
 <h1>Vienna, 12–14 December</h1>
@@ -29,9 +33,11 @@ body{padding-bottom:90px}
 <section class="day on" id="day0"><h2>Day 1 · Saturday 12 December</h2><div class="sub">Old town and markets</div><a class="btn" href="https://www.google.com/maps/dir/Hotel+Schani+City,+Gro%C3%9Fe+Schiffgasse+10,+1020+Wien/Stephansplatz,+Vienna/la+maison+paper+republic,+Sonnenfelsgasse+3,+Vienna/Reinthaler&#x27;s+Beisl,+Dorotheergasse+2,+Vienna/Demel,+Kohlmarkt+14,+Vienna/Cosmotheca+Vienna,+Herrengasse+21,+Vienna/Freyung,+Vienna/Hotel+Schani+City,+Gro%C3%9Fe+Schiffgasse+10,+1020+Wien/Rathausplatz,+Vienna">Open full day route in Google Maps</a><div class="stop"><div class="time">08:00</div><div><div class="name">Arrive at the airport</div><div class="note">Take the Vienna Airport Lines bus to Schwedenplatz (about 20 min, runs 24 h). The hotel is a few minutes&#x27; walk from there.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Schwedenplatz%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">10:00</div><div><div class="name">Hotel Schani City: drop bags</div><div class="note">Rooms are ready from 15:00, so leave your bags in the lockers.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Schani%20City%2C%20Gro%C3%9Fe%20Schiffgasse%2010%2C%201020%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">10:30</div><div><div class="name">Stephansplatz: cathedral and Christmas village</div><div class="note">About 11 minutes&#x27; walk from the hotel.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Stephansplatz%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">11:30</div><div><div class="name">la maison paper republic</div><div class="note">Stationery shop, Sonnenfelsgasse 3. Do it today, shops close on Sunday. Saturday opening hours not confirmed.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=la%20maison%20paper%20republic%2C%20Sonnenfelsgasse%203%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">12:30</div><div><div class="name">Reinthaler&#x27;s Beisl</div><div class="note">Austrian lunch, Dorotheergasse 2. Book ahead.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Reinthaler%27s%20Beisl%2C%20Dorotheergasse%202%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">14:30</div><div><div class="name">Demel</div><div class="note">Coffee and cake, Kohlmarkt 14.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Demel%2C%20Kohlmarkt%2014%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">15:30</div><div><div class="name">Cosmotheca Vienna, then Freyung market</div><div class="note">Perfume shop at Herrengasse 21, then the handicraft market on Freyung. Café Central next door is listed as temporarily closed.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Cosmotheca%20Vienna%2C%20Herrengasse%2021%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">17:00</div><div><div class="name">Hotel check-in and rest</div><div class="note">A short break after the early flight.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Schani%20City%2C%20Gro%C3%9Fe%20Schiffgasse%2010%2C%201020%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">18:45</div><div><div class="name">Rathausplatz Christkindlmarkt</div><div class="note">U2 from Schottenring to Rathaus. Best once it is lit up. Open until 22:00.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Rathausplatz%2C%20Wien">Open pin in Google Maps</a></div></div></section><section class="day" id="day1"><h2>Day 2 · Sunday 13 December</h2><div class="sub">Schönbrunn and the museum quarter</div><a class="btn" href="https://www.google.com/maps/dir/Hotel+Schani+City,+Gro%C3%9Fe+Schiffgasse+10,+1020+Wien/Sch%C3%B6nbrunn+Palace,+Vienna/Maria-Theresien-Platz,+Vienna/Kunsthistorisches+Museum+Wien/Brasserie+Palmenhaus+Wien/Hotel+Schani+City,+Gro%C3%9Fe+Schiffgasse+10,+1020+Wien">Open full day route in Google Maps</a><div class="stop"><div class="time">09:00</div><div><div class="name">Schönbrunn Palace</div><div class="note">U4 from Schottenring. Book a timed ticket in advance. Gardens plus the Christmas market on the courtyard.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Sch%C3%B6nbrunn%20Palace%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">13:00</div><div><div class="name">Lunch at Schönbrunn</div><div class="note">Eat at the market or in the palace grounds.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Sch%C3%B6nbrunn%20Palace%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">15:00</div><div><div class="name">Kunsthistorisches Museum</div><div class="note">Open on Sunday 10:00 to 18:00.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Kunsthistorisches%20Museum%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">17:30</div><div><div class="name">Maria-Theresien-Platz Christmas village</div><div class="note">Between the two museums, open until 26 December.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Maria-Theresien-Platz%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">19:00</div><div><div class="name">Brasserie Palmenhaus</div><div class="note">Dinner in the Burggarten glasshouse. Reserve a table.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Brasserie%20Palmenhaus%20Wien">Open pin in Google Maps</a></div></div></section><section class="day" id="day2"><h2>Day 3 · Monday 14 December</h2><div class="sub">Belvedere, Karlskirche and Prater</div><a class="btn" href="https://www.google.com/maps/dir/Hotel+Schani+City,+Gro%C3%9Fe+Schiffgasse+10,+1020+Wien/Belvedere+Palace,+Vienna/Karlskirche,+Vienna/Gerstner+K.u.K.+Hofzuckerb%C3%A4cker,+Vienna/Prater,+Vienna/Hotel+Schani+City,+Gro%C3%9Fe+Schiffgasse+10,+1020+Wien">Open full day route in Google Maps</a><a class="btn alt" href="https://www.google.com/maps/dir/Hotel%20Schani%20City%2C%20Gro%C3%9Fe%20Schiffgasse%2010%2C%201020%20Wien/Vienna+International+Airport">Hotel to the airport</a><div class="stop"><div class="time">08:30</div><div><div class="name">Check out, leave bags</div><div class="note">Check-out is by 12:00. Ask the hotel to hold your bags for the day.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Schani%20City%2C%20Gro%C3%9Fe%20Schiffgasse%2010%2C%201020%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">09:00</div><div><div class="name">Belvedere Palace</div><div class="note">Upper Belvedere opens at 9:00. The Klimt collection is here.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Belvedere%20Palace%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">11:30</div><div><div class="name">St. Charles&#x27;s Church (Karlskirche)</div><div class="note">Baroque church on Karlsplatz, with the Art Advent market beside it.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Karlskirche%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">13:00</div><div><div class="name">Gerstner K. u. K. Hofzuckerbäcker</div><div class="note">Café at Kärntner Straße 51 for lunch or cake.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Gerstner%20K.%20u.%20K.%20Hofzuckerb%C3%A4cker%2C%20K%C3%A4rntner%20Stra%C3%9Fe%2051%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">15:00</div><div><div class="name">Prater</div><div class="note">Riesenrad and the park, close to the hotel. Stay for dusk. Riesenrad winter hours not confirmed, check before you go.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Prater%2C%20Wien">Open pin in Google Maps</a></div></div><div class="stop"><div class="time">17:45</div><div><div class="name">Collect bags, bus to the airport</div><div class="note">Walk to Schwedenplatz and take the airport bus by about 18:30. You arrive around 19:00 for the 22:00 flight.</div><a href="https://www.google.com/maps/search/?api=1&amp;query=Schwedenplatz%2C%20Wien">Open pin in Google Maps</a></div></div></section>
 <p class="foot">Places come from Tea's shared Google Maps list "Vienna": <a href="https://maps.app.goo.gl/pSPKMfsUCwRHSfRt7">open the list</a>. Opening hours can change, check before you go.</p>
 </div>
-<div id="music" class="min"><button id="mbtn" type="button" aria-pressed="false">Play music</button>
+<div id="cover" role="dialog" aria-label="Open itinerary"><div class="card"><h2>Vienna</h2><p>12–14 December · Hotel Schani City</p>
+<button id="cbtn" type="button" disabled>Loading music…</button><a id="cskip" role="button" tabindex="0">Continue without music</a></div></div>
+<div id="music"><button id="mbtn" type="button" aria-pressed="false">Play music</button>
 <div class="vid"><div id="ytp"></div></div>
-<div class="row"><span id="mnote">Starts on its own, muted. Tap anywhere for sound.</span><a id="mtog" role="button" tabindex="0">Show video</a></div></div>
+<div class="row"><span id="mnote">Billy Joel, quietly in the background.</span></div></div>
 <script>
 var tabs=document.querySelectorAll('.tab'),days=document.querySelectorAll('.day');
 function show(i){tabs.forEach(function(t,k){t.classList.toggle('on',k===i)});days.forEach(function(d,k){d.classList.toggle('on',k===i)});try{history.replaceState(null,'','#day'+i)}catch(e){}window.scrollTo(0,0)}
@@ -39,37 +45,35 @@ tabs.forEach(function(t){t.addEventListener('click',function(){show(parseInt(t.d
 var m=location.hash.match(/day(\d)/);if(m&&days[+m[1]])show(+m[1]);
 
 
-var IDS=['wccRif2DaGs','3jL4S4X97sQ','irl89Gmcv8c'],idx=0,yt=null,ready=false,unlocked=false,gestured=false,userPaused=false,VOL=15;
-var box=document.getElementById('music'),btn=document.getElementById('mbtn'),note=document.getElementById('mnote'),tog=document.getElementById('mtog');
+var IDS=['wccRif2DaGs','3jL4S4X97sQ','irl89Gmcv8c'],idx=0,yt=null,ready=false,failed=false,userPaused=false,VOL=15;
+var box=document.getElementById('music'),btn=document.getElementById('mbtn'),note=document.getElementById('mnote');
+var cover=document.getElementById('cover'),cbtn=document.getElementById('cbtn'),cskip=document.getElementById('cskip');
+function closeCover(){cover.style.display='none'}
 function playing(){return !!(yt&&yt.getPlayerState&&yt.getPlayerState()===1)}
 function label(){
   var on=playing(),muted=!!(yt&&yt.isMuted&&yt.isMuted());
   btn.textContent=on?(muted?'♪ Tap for sound':'♪ Music on (tap to pause)'):'♪ Play Billy Joel - Vienna';
 }
-function sound(){unlocked=true;userPaused=false;yt.unMute();yt.setVolume(VOL);yt.playVideo();setTimeout(label,300)}
+function sound(){userPaused=false;yt.unMute();yt.setVolume(VOL);yt.playVideo();setTimeout(label,300)}
+function openBtn(txt){cbtn.disabled=false;cbtn.textContent=txt}
 window.onYouTubeIframeAPIReady=function(){
-  yt=new YT.Player('ytp',{width:'220',height:'124',videoId:IDS[0],playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,loop:1,playlist:IDS[0]},events:{
-    onReady:function(){ready=true;yt.mute();yt.setVolume(VOL);yt.playVideo();if(gestured)sound()},
+  yt=new YT.Player('ytp',{width:'160',height:'90',videoId:IDS[0],playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,loop:1,playlist:IDS[0]},events:{
+    onReady:function(){ready=true;yt.mute();yt.setVolume(VOL);yt.playVideo();openBtn('Tap to open ♪')},
     onStateChange:function(){label()},
     onError:function(){
       idx++;
-      if(idx<IDS.length){yt.loadVideoById(IDS[idx]);if(unlocked){yt.unMute()}else{yt.mute()}yt.setVolume(VOL)}
-      else{note.innerHTML='Music could not load here. <a href="https://www.youtube.com/watch?v=wccRif2DaGs">Open on YouTube</a>'}
+      if(idx<IDS.length){yt.loadVideoById(IDS[idx]);yt.mute();yt.setVolume(VOL)}
+      else{failed=true;note.innerHTML='Music could not load here. <a href="https://www.youtube.com/watch?v=wccRif2DaGs">Open on YouTube</a>';openBtn('Open itinerary')}
     }
   }});
 };
+cbtn.addEventListener('click',function(){if(ready&&!failed)sound();closeCover()});
+cskip.addEventListener('click',function(){userPaused=true;if(ready)yt.pauseVideo();closeCover()});
 btn.addEventListener('click',function(){
-  if(!ready)return;
+  if(!ready||failed)return;
   if(playing()&&!yt.isMuted()){userPaused=true;yt.pauseVideo();setTimeout(label,300)}else{sound()}
 });
-tog.addEventListener('click',function(){var m=box.classList.toggle('min');tog.textContent=m?'Show video':'Hide video'});
-function onFirst(e){
-  if(box.contains(e.target))return;
-  gestured=true;
-  ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.removeEventListener(ev,onFirst,true)});
-  if(ready&&!userPaused)sound();
-}
-['pointerdown','touchend','keydown','click'].forEach(function(ev){document.addEventListener(ev,onFirst,true)});
+setTimeout(function(){if(cbtn.disabled)openBtn('Open itinerary')},6000);
 label();
-var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s);
+var s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=function(){openBtn('Open itinerary')};document.head.appendChild(s);
 </script></body></html>
